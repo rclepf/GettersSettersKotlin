@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getters e Setters em Kotlin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .slide-container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, #7F52FF 0%, #00D4AA 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .slide-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .slide-header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .slide-body {
+            padding: 40px;
+        }
+
+        .concept-box {
+            background: #F8F9FF;
+            border-left: 5px solid #7F52FF;
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+        }
+
+        .concept-box h2 {
+            color: #7F52FF;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .concept-box p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .highlight {
+            background: #E6FFFA;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #2C7A7B;
+            font-weight: 600;
+        }
+
+        .code-section {
+            margin: 30px 0;
+        }
+
+        .code-section h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-section h3::before {
+            content: "▸";
+            color: #7F52FF;
+            font-size: 1.2em;
+        }
+
+        pre {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            border: 1px solid #313244;
+        }
+
+        .keyword { color: #cba6f7; }
+        .function { color: #89b4fa; }
+        .string { color: #a6e3a1; }
+        .comment { color: #6c7086; font-style: italic; }
+        .type { color: #f9e2af; }
+        .variable { color: #f38ba8; }
+        .number { color: #fab387; }
+        .property { color: #89dceb; }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .comparison-card {
+            background: #FAFAFA;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .comparison-card h4 {
+            color: #7F52FF;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .comparison-card.java {
+            border-color: #f6ad55;
+        }
+
+        .comparison-card.java h4 {
+            color: #dd6b20;
+        }
+
+        .comparison-card.kotlin {
+            border-color: #7F52FF;
+        }
+
+        .comparison-card.kotlin h4 {
+            color: #7F52FF;
+        }
+
+        .practical-section {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .practical-section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .practical-section h2::before {
+            content: "⚡";
+            font-size: 1.3em;
+        }
+
+        .use-case {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #00D4AA;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .use-case h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .use-case p {
+            color: #718096;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #7F52FF;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #a0aec0;
+            font-size: 0.9em;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .kotlin-logo {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            .slide-header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide Principal -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="kotlin-logo">🎯</div>
+                <h1>Getters e Setters em Kotlin</h1>
+                <p class="subtitle">Propriedades, Encapsulamento e Acessores Customizados</p>
+            </div>
+
+            <div class="slide-body">
+                <!-- Conceito -->
+                <div class="concept-box">
+                    <h2>💡 O Conceito</h2>
+                    <p>
+                        Em Kotlin, <strong>não existem campos (fields)</strong> públicos por padrão. Tudo são <span class="highlight">propriedades</span> 
+                        que geram automaticamente <strong>backing fields</strong>, getters e setters quando necessário. 
+                        Isso elimina código boilerplate e mantém o encapsulamento por design.
+                    </p>
+                </div>
+
+                <!-- Comparação Java vs Kotlin -->
+                <div class="code-section">
+                    <h3>Java vs Kotlin: O Mesmo Código</h3>
+                    <div class="comparison-grid">
+                        <div class="comparison-card java">
+                            <h4>☕ Java (Verboso)</h4>
+                            <pre><code><span class="keyword">public class</span> <span class="type">Pessoa</span> {
+    <span class="keyword">private</span> <span class="type">String</span> <span class="variable">nome</span>;
+    <span class="keyword">private int</span> <span class="variable">idade</span>;
+
+    <span class="comment">// Getter</span>
+    <span class="keyword">public</span> <span class="type">String</span> <span class="function">getNome</span>() {
+        <span class="keyword">return</span> <span class="variable">nome</span>;
+    }
+
+    <span class="comment">// Setter</span>
+    <span class="keyword">public void</span> <span class="function">setNome</span>(<span class="type">String</span> <span class="variable">nome</span>) {
+        <span class="keyword">this</span>.<span class="variable">nome</span> = <span class="variable">nome</span>;
+    }
+
+    <span class="comment">// ... getters/setters para idade</span>
+}</code></pre>
+                        </div>
+
+                        <div class="comparison-card kotlin">
+                            <h4>🚀 Kotlin (Conciso)</h4>
+                            <pre><code><span class="keyword">class</span> <span class="type">Pessoa</span> {
+    <span class="keyword">var</span> <span class="property">nome</span>: <span class="type">String</span> = <span class="string">""</span>
+    <span class="keyword">var</span> <span class="property">idade</span>: <span class="type">Int</span> = <span class="number">0</span>
+}
+
+<span class="comment">// Uso:</span>
+<span class="keyword">val</span> <span class="variable">p</span> = <span class="type">Pessoa</span>()
+<span class="variable">p</span>.<span class="property">nome</span> = <span class="string">"Ana"</span>       <span class="comment">// Chama setter</span>
+<span class="function">println</span>(<span class="variable">p</span>.<span class="property">nome</span>)      <span class="comment">// Chama getter</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customizados -->
+                <div class="code-section">
+                    <h3>Acessores Customizados (Quando Precisar)</h3>
+                    <pre><code><span class="keyword">class</span> <span class="type">Usuario</span>(<span class="keyword">val</span> <span class="property">email</span>: <span class="type">String</span>) {
+
+    <span class="comment">// Getter customizado: campo virtual</span>
+    <span class="keyword">val</span> <span class="property">dominio</span>: <span class="type">String</span>
+        <span class="keyword">get</span>() = <span class="property">email</span>.<span class="function">substringAfter</span>(<span class="string">"@"</span>)
+
+    <span class="comment">// Setter com validação</span>
+    <span class="keyword">var</span> <span class="property">senha</span>: <span class="type">String</span> = <span class="string">""</span>
+        <span class="keyword">set</span>(<span class="variable">valor</span>) {
+            <span class="keyword">require</span>(<span class="variable">valor</span>.<span class="property">length</span> >= <span class="number">8</span>) { 
+                <span class="string">"Senha mínima: 8 caracteres"</span> 
+            }
+            field = <span class="variable">valor</span>  <span class="comment">// field = backing field</span>
+        }
+
+    <span class="comment">// Getter + Setter customizados</span>
+    <span class="keyword">var</span> <span class="property">nome</span>: <span class="type">String</span> = <span class="string">""</span>
+        <span class="keyword">get</span>() {
+            <span class="keyword">return</span> field.<span class="function">capitalize</span>()
+        }
+        <span class="keyword">set</span>(<span class="variable">valor</span>) {
+            field = <span class="variable">valor</span>.<span class="function">trim</span>()
+        }
+}</code></pre>
+                </div>
+
+                <!-- Prática -->
+                <div class="practical-section">
+                    <h2>Aplicabilidade Prática</h2>
+
+                    <div class="use-case">
+                        <span class="badge">Validação</span>
+                        <h4>Setter com regras de negócio</h4>
+                        <p>Impedir valores inválidos no momento da atribuição (ex: idade negativa, email sem @, saldo insuficiente). O objeto sempre permanece em estado válido.</p>
+                    </div>
+
+                    <div class="use-case">
+                        <span class="badge">Computado</span>
+                        <h4>Propriedades derivadas (derived properties)</h4>
+                        <p>Campos que não armazenam dados, mas calculam valores sob demanda: <code>val nomeCompleto get() = "$nome $sobrenome"</code></p>
+                    </div>
+
+                    <div class="use-case">
+                        <span class="badge">Side Effects</span>
+                        <h4>Reações a mudanças (Observer pattern simples)</h4>
+                        <p>Notificar UI, logar alterações ou sincronizar dados quando uma propriedade muda: <code>set(value) { field = value; notifyObservers() }</code></p>
+                    </div>
+
+                    <div class="use-case">
+                        <span class="badge">Encapsulamento</span>
+                        <h4>Visibilidade controlada</h4>
+                        <p>Propriedade pública com setter privado: <code>var contador: Int = 0; private set</code>. Apenas a classe interna pode modificar.</p>
+                    </div>
+                </div>
+
+                <!-- Dica Final -->
+                <div class="concept-box" style="margin-top: 30px; border-left-color: #00D4AA; background: #F0FFF4;">
+                    <h2 style="color: #276749;">🎓 Regra de Ouro</h2>
+                    <p>
+                        <strong>Não escreva getters/setters manualmente</strong> em Kotlin a menos que precise de lógica customizada. 
+                        Use <code>val</code> (imutável, só getter) ou <code>var</code> (mutável, getter+setter) e deixe o compilador 
+                        gerar o código boilerplate para você. Quando precisar customizar, use <code>get()</code> e <code>set(value)</code> 
+                        com a palavra-chave <code>field</code> para acessar o backing field.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer">
+                Kotlin - Propriedades First-Class • Encapsulamento sem verbosidade
+            </div>
+        </div>
+    </div>
+</body>
+</html>
